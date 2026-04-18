@@ -1,0 +1,64 @@
+class BankAccount:
+
+    def __init__(self, owner_name, PIN, balance=0):
+        self.owner_name = owner_name
+        self.balance = balance
+        self.PIN = PIN
+        self.is_logged_in = False
+        self.history = []
+        self.attempts = 0
+
+    def login(self, input_PIN):
+
+        if self.attempts >= 3:
+            return "Account locked"
+
+        if input_PIN == self.PIN:
+            self.is_logged_in = True
+            self.attempts = 0
+            return "Access Granted"
+            
+        else:
+            self.attempts += 1
+            return "Failure -> Denied Access"
+
+    def deposit(self, amount):
+        if not self.is_logged_in:
+            return "Please login first to your account"
+        else:
+            if amount > 0:
+                self.balance += amount
+                self.history.append(f"Deposited {amount}")
+                return "Deposit successful"
+                
+            else:
+                return "Invalid amount"
+
+    def withdraw(self, amount):
+        if not self.is_logged_in:
+            return "Please login first to your account"
+        else:
+            if amount > 0 and amount <= self.balance:
+                self.balance -= amount
+                self.history.append(f"Withdrew {amount}")
+                return "Withdrawal successful"
+            else:
+                if amount <= 0:
+                    return "Invalid amount"
+                elif amount > self.balance:
+                    return "Insufficient funds"
+
+    def balance_check(self):
+        if self.is_logged_in:
+            return f"The current balance is: {self.balance}"
+        else:
+            return "Please log in first to see your balance."
+
+    def logout(self):
+        self.is_logged_in = False
+        return "Logged out successfully"
+    
+    def show_history(self):
+        if not self.history:
+            return "No transactions yet"
+        return self.history
